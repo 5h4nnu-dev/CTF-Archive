@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 360" width="940" height="360" role="img" aria-label="Chocolate Factory attack chain: FTP and web recon, key_rev_key to Fernet flag, credential pivot to charlie, sudo vi to root">
+  <defs>
+    <marker id="cf-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6366f1"/>
+    </marker>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; }
+      .card { fill: #12121a; stroke: #1e1e2e; stroke-width: 1.5; }
+      .title { fill: #e4e4ef; font-size: 20px; font-weight: 600; }
+      .sub { fill: #8888a0; font-size: 13px; }
+      .step { fill: #6366f1; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; }
+      .head { fill: #e4e4ef; font-size: 14px; font-weight: 600; }
+      .body { fill: #a8a8bd; font-size: 12px; }
+      .path { fill: #c7c7dc; font-size: 11.5px; }
+    </style>
+  </defs>
+  <rect x="0.5" y="0.5" width="939" height="359" rx="14" fill="#0f0f16" stroke="#1e1e2e"/>
+  <text class="t title" x="32" y="44">Chocolate Factory: recon, keys, and a sudo escape</text>
+  <text class="t sub" x="32" y="68">Anonymous FTP and web clues lead to a Fernet key, charlie access, and root via vi</text>
+
+  <rect class="card" x="30" y="96" width="195" height="190" rx="10"/>
+  <text class="t step" x="48" y="120">01 · ENUM</text>
+  <text class="t head" x="48" y="146">FTP / Web</text>
+  <text class="t mono path" x="48" y="172">21/tcp anon FTP</text>
+  <text class="t body" x="48" y="198">gum_room.jpg</text>
+  <text class="t body" x="48" y="217">port 113 hints at</text>
+  <text class="t mono path" x="48" y="243">/key_rev_key</text>
+
+  <rect class="card" x="245" y="96" width="200" height="190" rx="10" stroke="#6366f1"/>
+  <text class="t step" x="263" y="120">02 · REVERSE</text>
+  <text class="t head" x="263" y="146">key_rev_key</text>
+  <text class="t body" x="263" y="172">Enter name</text>
+  <text class="t mono path" x="263" y="191">laksdhfas</text>
+  <text class="t body" x="263" y="217">reveals Fernet key</text>
+  <text class="t body" x="263" y="236">decrypts root flag</text>
+
+  <rect class="card" x="465" y="96" width="200" height="190" rx="10"/>
+  <text class="t step" x="483" y="120">03 · PIVOT</text>
+  <text class="t head" x="483" y="146">Charlie access</text>
+  <text class="t body" x="483" y="172">RSA private key</text>
+  <text class="t mono path" x="483" y="191">id / hash.txt</text>
+  <text class="t body" x="483" y="217">SSH as charlie</text>
+  <text class="t body" x="483" y="236">read user flag</text>
+
+  <rect class="card" x="685" y="96" width="225" height="190" rx="10" stroke="#6366f1"/>
+  <text class="t step" x="703" y="120">04 · ROOT</text>
+  <text class="t head" x="703" y="146">sudo vi</text>
+  <text class="t mono path" x="703" y="172">sudo /usr/bin/vi</text>
+  <text class="t body" x="703" y="198">GTFOBins escape</text>
+  <text class="t mono path" x="703" y="224">:!/bin/sh</text>
+  <text class="t body" x="703" y="250">root shell</text>
+
+  <line x1="227" y1="191" x2="241" y2="191" stroke="#6366f1" stroke-width="2" marker-end="url(#cf-arrow)"/>
+  <line x1="447" y1="191" x2="461" y2="191" stroke="#6366f1" stroke-width="2" marker-end="url(#cf-arrow)"/>
+  <line x1="667" y1="191" x2="681" y2="191" stroke="#6366f1" stroke-width="2" marker-end="url(#cf-arrow)"/>
+
+  <text class="t body" x="32" y="322">Based on local ChocolateFactory artifacts: nmap, key_rev_key, key/key_decode.py, id, hash.txt, user.txt, root.txt.</text>
+</svg>
