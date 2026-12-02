@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" role="img" aria-label="Chill Hack attack chain: FTP hint, command filter bypass, www-data shell, helpline script to apaar, steganography to anurodh, docker socket to root">
+  <defs>
+    <marker id="ch-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6366f1"/>
+    </marker>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; }
+      .card { fill: #12121a; stroke: #1e1e2e; stroke-width: 1.5; }
+      .title { fill: #e4e4ef; font-size: 20px; font-weight: 600; }
+      .sub { fill: #8888a0; font-size: 13px; }
+      .step { fill: #6366f1; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; }
+      .head { fill: #e4e4ef; font-size: 14px; font-weight: 600; }
+      .body { fill: #a8a8bd; font-size: 12px; }
+      .path { fill: #c7c7dc; font-size: 11.5px; }
+    </style>
+  </defs>
+  <rect x="0.5" y="0.5" width="959" height="419" rx="14" fill="#0f0f16" stroke="#1e1e2e"/>
+  <text class="t title" x="32" y="44">Chill Hack: six small steps to a root shell</text>
+  <text class="t sub" x="32" y="68">A denylist bypass opens the door; a writable Docker socket ends the story</text>
+
+  <rect class="card" x="28" y="96" width="200" height="150" rx="10"/>
+  <text class="t step" x="46" y="120">01 · HINT</text>
+  <text class="t head" x="46" y="146">Anonymous FTP</text>
+  <text class="t mono path" x="46" y="172">note.txt</text>
+  <text class="t body" x="46" y="198">Anurodh / Apaar</text>
+  <text class="t body" x="46" y="217">command filtering</text>
+
+  <rect class="card" x="248" y="96" width="200" height="150" rx="10" stroke="#6366f1"/>
+  <text class="t step" x="266" y="120">02 · FOOTHOLD</text>
+  <text class="t head" x="266" y="146">/secret/ panel</text>
+  <text class="t mono path" x="266" y="172">p\h\p -r '</text>
+  <text class="t body" x="266" y="198">denylist bypass →</text>
+  <text class="t mono path" x="266" y="217">www-data shell</text>
+
+  <rect class="card" x="468" y="96" width="200" height="150" rx="10"/>
+  <text class="t step" x="486" y="120">03 · PIVOT 1</text>
+  <text class="t head" x="486" y="146">.helpline.sh</text>
+  <text class="t mono path" x="486" y="172">sudo -u apaar</text>
+  <text class="t body" x="486" y="198">$msg executed</text>
+  <text class="t mono path" x="486" y="217">apaar shell</text>
+
+  <rect class="card" x="688" y="96" width="244" height="150" rx="10" stroke="#6366f1"/>
+  <text class="t step" x="706" y="120">04 · PIVOT 2</text>
+  <text class="t head" x="706" y="146">Look in the dark</text>
+  <text class="t mono path" x="706" y="172">steghide → backup.zip</text>
+  <text class="t body" x="706" y="198">base64 password →</text>
+  <text class="t mono path" x="706" y="217">anurodh (docker)</text>
+
+  <rect class="card" x="148" y="272" width="300" height="115" rx="10" stroke="#6366f1"/>
+  <text class="t step" x="166" y="296">05 · ROOT</text>
+  <text class="t head" x="166" y="322">Docker group = root</text>
+  <text class="t mono path" x="166" y="348">docker run -v /:/mnt alpine</text>
+  <text class="t mono path" x="166" y="367">chroot /mnt sh</text>
+
+  <rect class="card" x="478" y="272" width="334" height="115" rx="10"/>
+  <text class="t step" x="496" y="296">06 · FLAGS</text>
+  <text class="t head" x="496" y="322">Read both flags</text>
+  <text class="t mono path" x="496" y="348">/home/apaar/local.txt</text>
+  <text class="t mono path" x="496" y="367">/root/proof.txt</text>
+
+  <line x1="230" y1="171" x2="244" y2="171" stroke="#6366f1" stroke-width="2" marker-end="url(#ch-arrow)"/>
+  <line x1="450" y1="171" x2="464" y2="171" stroke="#6366f1" stroke-width="2" marker-end="url(#ch-arrow)"/>
+  <line x1="670" y1="171" x2="684" y2="171" stroke="#6366f1" stroke-width="2" marker-end="url(#ch-arrow)"/>
+  <path d="M 810 248 L 810 326 L 450 326" fill="none" stroke="#6366f1" stroke-width="2" marker-end="url(#ch-arrow)"/>
+  <line x1="450" y1="329" x2="474" y2="329" stroke="#6366f1" stroke-width="2" marker-end="url(#ch-arrow)"/>
+
+  <text class="t body" x="32" y="404">Local artifacts preserve the hint, the obfuscated PHP reverse shell, the LinPEAS script, and both flags.</text>
+</svg>
