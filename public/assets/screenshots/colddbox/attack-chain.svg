@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img" aria-label="ColddBox Easy attack chain: WordPress enumeration, credential brute force, theme editor reverse shell, wp-config credential reuse, sudo GTFOBins to root">
+  <defs>
+    <marker id="cb-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6366f1"/>
+    </marker>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; }
+      .card { fill: #12121a; stroke: #1e1e2e; stroke-width: 1.5; }
+      .title { fill: #e4e4ef; font-size: 20px; font-weight: 600; }
+      .sub { fill: #8888a0; font-size: 13px; }
+      .step { fill: #6366f1; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; }
+      .head { fill: #e4e4ef; font-size: 14px; font-weight: 600; }
+      .body { fill: #a8a8bd; font-size: 12px; }
+      .path { fill: #c7c7dc; font-size: 11.5px; }
+    </style>
+  </defs>
+  <rect x="0.5" y="0.5" width="959" height="359" rx="14" fill="#0f0f16" stroke="#1e1e2e"/>
+  <text class="t title" x="32" y="44">ColddBox: Easy — WordPress to root</text>
+  <text class="t sub" x="32" y="68">A weak admin password and a reusable database credential make the whole chain short</text>
+
+  <rect class="card" x="28" y="96" width="210" height="185" rx="10"/>
+  <text class="t step" x="46" y="120">01 · ENUM</text>
+  <text class="t head" x="46" y="146">WordPress clues</text>
+  <text class="t mono path" x="46" y="172">/hidden/</text>
+  <text class="t body" x="46" y="198">names: c0ldd,</text>
+  <text class="t body" x="46" y="217">hugo, philip</text>
+  <text class="t body" x="46" y="243">WP 4.1.31</text>
+
+  <rect class="card" x="258" y="96" width="210" height="185" rx="10" stroke="#6366f1"/>
+  <text class="t step" x="276" y="120">02 · FOOTHOLD</text>
+  <text class="t head" x="276" y="146">WP admin</text>
+  <text class="t mono path" x="276" y="172">wpscan brute</text>
+  <text class="t mono path" x="276" y="195">c0ldd:9876543210</text>
+  <text class="t body" x="276" y="221">edit 404.php →</text>
+  <text class="t body" x="276" y="243">www-data shell</text>
+
+  <rect class="card" x="488" y="96" width="210" height="185" rx="10"/>
+  <text class="t step" x="506" y="120">03 · USER</text>
+  <text class="t head" x="506" y="146">wp-config.php</text>
+  <text class="t mono path" x="506" y="172">DB_PASSWORD</text>
+  <text class="t mono path" x="506" y="195">cybersecurity</text>
+  <text class="t body" x="506" y="221">password reuse →</text>
+  <text class="t body" x="506" y="243">su c0ldd, user flag</text>
+
+  <rect class="card" x="718" y="96" width="214" height="185" rx="10" stroke="#6366f1"/>
+  <text class="t step" x="736" y="120">04 · ROOT</text>
+  <text class="t head" x="736" y="146">sudo GTFOBins</text>
+  <text class="t body" x="736" y="172">vim / chmod / ftp</text>
+  <text class="t mono path" x="736" y="198">sudo vim -c ':!/bin/sh'</text>
+  <text class="t body" x="736" y="224">or !/bin/sh in ftp</text>
+  <text class="t body" x="736" y="243">root flag</text>
+
+  <line x1="240" y1="188" x2="254" y2="188" stroke="#6366f1" stroke-width="2" marker-end="url(#cb-arrow)"/>
+  <line x1="470" y1="188" x2="484" y2="188" stroke="#6366f1" stroke-width="2" marker-end="url(#cb-arrow)"/>
+  <line x1="700" y1="188" x2="714" y2="188" stroke="#6366f1" stroke-width="2" marker-end="url(#cb-arrow)"/>
+
+  <text class="t body" x="32" y="328">Local artifacts include both credentials and base64-encoded flags; the exact sudo binary used can vary by path, but the result is the same.</text>
+</svg>
