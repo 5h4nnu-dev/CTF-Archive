@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-label="All in One attack chain: anonymous FTP and default Apache, WordPress with Mail-Masta LFI, wp-config credentials reused for admin, theme editor reverse shell, private.txt SSH password, sudo socat or root cron to root">
+  <defs>
+    <marker id="aio-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6366f1"/>
+    </marker>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; }
+      .card { fill: #12121a; stroke: #1e1e2e; stroke-width: 1.5; }
+      .title { fill: #e4e4ef; font-size: 20px; font-weight: 600; }
+      .sub { fill: #8888a0; font-size: 13px; }
+      .step { fill: #6366f1; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; }
+      .head { fill: #e4e4ef; font-size: 14px; font-weight: 600; }
+      .body { fill: #a8a8bd; font-size: 12px; }
+      .path { fill: #c7c7dc; font-size: 11.5px; }
+    </style>
+  </defs>
+  <rect x="0.5" y="0.5" width="959" height="399" rx="14" fill="#0f0f16" stroke="#1e1e2e"/>
+  <text class="t title" x="32" y="44">All in One: three services, two passwords, one root</text>
+  <text class="t sub" x="32" y="68">The WordPress plugin gives file read; the configuration file gives the first credential</text>
+
+  <rect class="card" x="26" y="94" width="208" height="190" rx="10"/>
+  <text class="t step" x="44" y="118">01 · ENUM</text>
+  <text class="t head" x="44" y="144">Three services</text>
+  <text class="t mono path" x="44" y="170">21 FTP anonymous</text>
+  <text class="t mono path" x="44" y="193">22 SSH</text>
+  <text class="t mono path" x="44" y="216">80 Apache default</text>
+  <text class="t body" x="44" y="242">/wordpress and</text>
+  <text class="t body" x="44" y="261">/hackathons found</text>
+
+  <rect class="card" x="254" y="94" width="208" height="190" rx="10" stroke="#6366f1"/>
+  <text class="t step" x="272" y="118">02 · LFI</text>
+  <text class="t head" x="272" y="144">Mail-Masta</text>
+  <text class="t mono path" x="272" y="170">count_of_send.php</text>
+  <text class="t mono path" x="272" y="193">?pl=/etc/passwd</text>
+  <text class="t body" x="272" y="219">php://filter reads</text>
+  <text class="t mono path" x="272" y="242">wp-config.php</text>
+  <text class="t body" x="272" y="261">as base64 source</text>
+
+  <rect class="card" x="482" y="94" width="208" height="190" rx="10"/>
+  <text class="t step" x="500" y="118">03 · FOOTHOLD</text>
+  <text class="t head" x="500" y="144">WP admin</text>
+  <text class="t mono path" x="500" y="170">elyana:H@ckme@123</text>
+  <text class="t body" x="500" y="196">Appearance → Editor</text>
+  <text class="t mono path" x="500" y="219">404.php payload</text>
+  <text class="t body" x="500" y="245">visit a missing post</text>
+  <text class="t mono path" x="500" y="268">www-data shell</text>
+
+  <rect class="card" x="710" y="94" width="224" height="190" rx="10" stroke="#6366f1"/>
+  <text class="t step" x="728" y="118">04 · USER → ROOT</text>
+  <text class="t head" x="728" y="144">private.txt</text>
+  <text class="t mono path" x="728" y="170">elyana:E@syR18ght</text>
+  <text class="t body" x="728" y="196">SSH as elyana</text>
+  <text class="t mono path" x="728" y="219">sudo socat stdin</text>
+  <text class="t mono path" x="728" y="242">exec:/bin/sh</text>
+  <text class="t body" x="728" y="268">or root cron script</text>
+
+  <line x1="236" y1="188" x2="250" y2="188" stroke="#6366f1" stroke-width="2" marker-end="url(#aio-arrow)"/>
+  <line x1="464" y1="188" x2="478" y2="188" stroke="#6366f1" stroke-width="2" marker-end="url(#aio-arrow)"/>
+  <line x1="692" y1="188" x2="706" y2="188" stroke="#6366f1" stroke-width="2" marker-end="url(#aio-arrow)"/>
+
+  <text class="t body" x="32" y="330">The first credential is reused for WordPress; the second is a separate system password found by following files owned by elyana.</text>
+  <text class="t body" x="32" y="354">Root can be reached either through NOPASSWD socat or through the world-writable /var/backups/script.sh run by cron.</text>
+</svg>
