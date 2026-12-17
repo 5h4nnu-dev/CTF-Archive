@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 420" width="980" height="420" role="img" aria-label="Archangel attack chain: vhost discovery, LFI filter bypass, Apache log poisoning to www-data, cron script to archangel, PATH hijack on SUID backup to root">
+  <defs>
+    <marker id="ar-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6366f1"/>
+    </marker>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; }
+      .card { fill: #12121a; stroke: #1e1e2e; stroke-width: 1.5; }
+      .title { fill: #e4e4ef; font-size: 20px; font-weight: 600; }
+      .sub { fill: #8888a0; font-size: 13px; }
+      .step { fill: #6366f1; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; }
+      .head { fill: #e4e4ef; font-size: 14px; font-weight: 600; }
+      .body { fill: #a8a8bd; font-size: 12px; }
+      .path { fill: #c7c7dc; font-size: 11.5px; }
+    </style>
+  </defs>
+  <rect x="0.5" y="0.5" width="979" height="419" rx="14" fill="#0f0f16" stroke="#1e1e2e"/>
+  <text class="t title" x="32" y="44">Archangel: LFI, logs, cron, PATH</text>
+  <text class="t sub" x="32" y="68">One include bug becomes RCE, then two local misconfigurations finish the privilege chain</text>
+
+  <rect class="card" x="28" y="96" width="170" height="190" rx="10"/>
+  <text class="t step" x="44" y="120">01 · VHOST</text>
+  <text class="t head" x="44" y="146">mafialive.thm</text>
+  <text class="t body" x="44" y="172">Wavefire on IP</text>
+  <text class="t body" x="44" y="191">hostname leak →</text>
+  <text class="t body" x="44" y="210">second site</text>
+  <text class="t mono path" x="44" y="236">flag1</text>
+
+  <rect class="card" x="214" y="96" width="185" height="190" rx="10" stroke="#6366f1"/>
+  <text class="t step" x="230" y="120">02 · LFI</text>
+  <text class="t head" x="230" y="146">test.php</text>
+  <text class="t body" x="230" y="172">filter blocks ../..</text>
+  <text class="t mono path" x="230" y="198">..//.. bypass</text>
+  <text class="t body" x="230" y="224">read source +</text>
+  <text class="t body" x="230" y="243">access.log</text>
+
+  <rect class="card" x="415" y="96" width="185" height="190" rx="10"/>
+  <text class="t step" x="431" y="120">03 · RCE</text>
+  <text class="t head" x="431" y="146">Log poisoning</text>
+  <text class="t mono path" x="431" y="172">User-Agent: PHP</text>
+  <text class="t body" x="431" y="198">include access.log</text>
+  <text class="t mono path" x="431" y="224">?cmd=id</text>
+  <text class="t body" x="431" y="250">www-data shell</text>
+
+  <rect class="card" x="616" y="96" width="165" height="190" rx="10" stroke="#6366f1"/>
+  <text class="t step" x="632" y="120">04 · CRON</text>
+  <text class="t head" x="632" y="146">archangel</text>
+  <text class="t mono path" x="632" y="172">/opt/helloworld.sh</text>
+  <text class="t body" x="632" y="198">runs every minute</text>
+  <text class="t body" x="632" y="217">writable file →</text>
+  <text class="t body" x="632" y="243">archangel shell</text>
+
+  <rect class="card" x="797" y="96" width="155" height="190" rx="10"/>
+  <text class="t step" x="813" y="120">05 · ROOT</text>
+  <text class="t head" x="813" y="146">backup SUID</text>
+  <text class="t body" x="813" y="172">calls cp without</text>
+  <text class="t body" x="813" y="191">absolute path</text>
+  <text class="t mono path" x="813" y="217">PATH hijack</text>
+  <text class="t body" x="813" y="243">root shell</text>
+
+  <line x1="200" y1="191" x2="210" y2="191" stroke="#6366f1" stroke-width="2" marker-end="url(#ar-arrow)"/>
+  <line x1="401" y1="191" x2="411" y2="191" stroke="#6366f1" stroke-width="2" marker-end="url(#ar-arrow)"/>
+  <line x1="602" y1="191" x2="612" y2="191" stroke="#6366f1" stroke-width="2" marker-end="url(#ar-arrow)"/>
+  <line x1="783" y1="191" x2="793" y2="191" stroke="#6366f1" stroke-width="2" marker-end="url(#ar-arrow)"/>
+
+  <text class="t body" x="32" y="328">Local artifacts preserve the LFI source, log-poison payloads, reverse shell, and the final two flags.</text>
+  <text class="t body" x="32" y="352">The vhost flag and user.txt are documented by public walkthroughs; the local evidence confirms the filter and RCE mechanics.</text>
+</svg>
