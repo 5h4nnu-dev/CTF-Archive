@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" width="900" height="330" role="img" aria-label="AttackerKB attack chain: Nmap finds Webmin 1.890, the SSL certificate reveals host source, AttackerKB research identifies the password_change.cgi supply chain backdoor, and Metasploit gets a root shell">
+  <defs>
+    <marker id="akb-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6366f1"/>
+    </marker>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; }
+      .card { fill: #12121a; stroke: #1e1e2e; stroke-width: 1.5; }
+      .title { fill: #e4e4ef; font-size: 20px; font-weight: 600; }
+      .sub { fill: #8888a0; font-size: 13px; }
+      .step { fill: #6366f1; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; }
+      .head { fill: #e4e4ef; font-size: 14px; font-weight: 600; }
+      .body { fill: #a8a8bd; font-size: 12px; }
+      .path { fill: #c7c7dc; font-size: 11.5px; }
+    </style>
+  </defs>
+  <rect x="0.5" y="0.5" width="899" height="329" rx="14" fill="#0f0f16" stroke="#1e1e2e"/>
+  <text class="t title" x="32" y="44">AttackerKB: research to root in one version</text>
+  <text class="t sub" x="32" y="68">The exact Webmin version turns a public advisory into a direct root shell</text>
+
+  <rect class="card" x="28" y="96" width="195" height="150" rx="10"/>
+  <text class="t step" x="46" y="120">01 · ENUM</text>
+  <text class="t head" x="46" y="146">Webmin 1.890</text>
+  <text class="t mono path" x="46" y="172">22/ssh · 10000/https</text>
+  <text class="t body" x="46" y="200">SSL certificate</text>
+  <text class="t mono path" x="46" y="222">CN = source</text>
+
+  <rect class="card" x="243" y="96" width="200" height="150" rx="10" stroke="#6366f1"/>
+  <text class="t step" x="261" y="120">02 · RESEARCH</text>
+  <text class="t head" x="261" y="146">AttackerKB</text>
+  <text class="t body" x="261" y="172">password_change.cgi</text>
+  <text class="t mono path" x="261" y="198">CVE-2019-15107</text>
+  <text class="t body" x="261" y="224">supply chain backdoor</text>
+
+  <rect class="card" x="463" y="96" width="195" height="150" rx="10"/>
+  <text class="t step" x="481" y="120">03 · EXPLOIT</text>
+  <text class="t head" x="481" y="146">Metasploit</text>
+  <text class="t mono path" x="481" y="172">webmin_backdoor</text>
+  <text class="t mono path" x="481" y="195">SSL true</text>
+  <text class="t body" x="481" y="224">unauthenticated RCE</text>
+
+  <rect class="card" x="678" y="96" width="194" height="150" rx="10" stroke="#6366f1"/>
+  <text class="t step" x="696" y="120">04 · FLAGS</text>
+  <text class="t head" x="696" y="146">Root shell</text>
+  <text class="t mono path" x="696" y="172">/home/dark/user.txt</text>
+  <text class="t mono path" x="696" y="195">/root/root.txt</text>
+  <text class="t body" x="696" y="224">no pivot needed</text>
+
+  <line x1="225" y1="171" x2="239" y2="171" stroke="#6366f1" stroke-width="2" marker-end="url(#akb-arrow)"/>
+  <line x1="445" y1="171" x2="459" y2="171" stroke="#6366f1" stroke-width="2" marker-end="url(#akb-arrow)"/>
+  <line x1="660" y1="171" x2="674" y2="171" stroke="#6366f1" stroke-width="2" marker-end="url(#akb-arrow)"/>
+
+  <text class="t body" x="32" y="288">The local room notes preserve the hostname, CVE, Metasploit module, SSL requirement, and both flags.</text>
+</svg>
