@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420" width="1000" height="420" role="img" aria-label="Badbyte attack chain: scan ports 22 and 30024, recover SSH key and note, crack cupcake passphrase, dynamic SSH port forwarding and proxychains to internal WordPress, CVE-2021-42362 RCE, password pattern guess to root">
+  <defs>
+    <marker id="bb-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6366f1"/>
+    </marker>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; }
+      .card { fill: #12121a; stroke: #1e1e2e; stroke-width: 1.5; }
+      .title { fill: #e4e4ef; font-size: 20px; font-weight: 600; }
+      .sub { fill: #8888a0; font-size: 13px; }
+      .step { fill: #6366f1; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; }
+      .head { fill: #e4e4ef; font-size: 14px; font-weight: 600; }
+      .body { fill: #a8a8bd; font-size: 12px; }
+      .path { fill: #c7c7dc; font-size: 11.5px; }
+    </style>
+  </defs>
+  <rect x="0.5" y="0.5" width="999" height="419" rx="14" fill="#0f0f16" stroke="#1e1e2e"/>
+  <text class="t title" x="32" y="44">Badbyte: key, tunnel, plugin, password</text>
+  <text class="t sub" x="32" y="68">A non-standard port leads to an SSH key, which unlocks a hidden WordPress and a reused password</text>
+
+  <rect class="card" x="28" y="96" width="175" height="195" rx="10"/>
+  <text class="t step" x="44" y="120">01 · SCAN</text>
+  <text class="t head" x="44" y="146">22 + 30024</text>
+  <text class="t body" x="44" y="172">two open ports</text>
+  <text class="t mono path" x="44" y="198">30024 = unknown</text>
+  <text class="t body" x="44" y="224">yields id_rsa +</text>
+  <text class="t mono path" x="44" y="250">note.txt</text>
+
+  <rect class="card" x="219" y="96" width="180" height="195" rx="10" stroke="#6366f1"/>
+  <text class="t step" x="235" y="120">02 · CRACK</text>
+  <text class="t head" x="235" y="146">errorcauser</text>
+  <text class="t mono path" x="235" y="172">ssh2john → john</text>
+  <text class="t mono path" x="235" y="198">cupcake</text>
+  <text class="t body" x="235" y="224">decrypts RSA key</text>
+  <text class="t mono path" x="235" y="250">ssh -i id_rsa</text>
+
+  <rect class="card" x="415" y="96" width="185" height="195" rx="10"/>
+  <text class="t step" x="431" y="120">03 · TUNNEL</text>
+  <text class="t head" x="431" y="146">Loopback pivot</text>
+  <text class="t mono path" x="431" y="172">ssh -D 1337</text>
+  <text class="t mono path" x="431" y="195">proxychains4</text>
+  <text class="t mono path" x="431" y="221">-L 80:127.0.0.1:80</text>
+  <text class="t body" x="431" y="247">22 · 80 · 3306</text>
+
+  <rect class="card" x="616" y="96" width="175" height="195" rx="10" stroke="#6366f1"/>
+  <text class="t step" x="632" y="120">04 · RCE</text>
+  <text class="t head" x="632" y="146">WordPress 5.3.2</text>
+  <text class="t body" x="632" y="172">Popular Posts 5.3.2</text>
+  <text class="t mono path" x="632" y="198">CVE-2021-42362</text>
+  <text class="t body" x="632" y="224">authenticated</text>
+  <text class="t body" x="632" y="243">file upload → shell</text>
+
+  <rect class="card" x="807" y="96" width="165" height="195" rx="10"/>
+  <text class="t step" x="823" y="120">05 · ROOT</text>
+  <text class="t head" x="823" y="146">Password reuse</text>
+  <text class="t mono path" x="823" y="172">G00dP@$sw0rd2020</text>
+  <text class="t body" x="823" y="198">year rotated →</text>
+  <text class="t mono path" x="823" y="224">…2021</text>
+  <text class="t body" x="823" y="250">root shell</text>
+
+  <line x1="205" y1="193" x2="215" y2="193" stroke="#6366f1" stroke-width="2" marker-end="url(#bb-arrow)"/>
+  <line x1="401" y1="193" x2="411" y2="193" stroke="#6366f1" stroke-width="2" marker-end="url(#bb-arrow)"/>
+  <line x1="602" y1="193" x2="612" y2="193" stroke="#6366f1" stroke-width="2" marker-end="url(#bb-arrow)"/>
+  <line x1="793" y1="193" x2="803" y2="193" stroke="#6366f1" stroke-width="2" marker-end="url(#bb-arrow)"/>
+
+  <text class="t body" x="32" y="332">Local artifacts preserve both scans, the encrypted key and its hash, the cracked passphrase, the RCE exploit, and both flags.</text>
+  <text class="t body" x="32" y="356">The service on port 30024 and the exact credentials used against WordPress are not recorded in the local folder.</text>
+</svg>
